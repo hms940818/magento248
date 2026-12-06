@@ -1,0 +1,308 @@
+<?php
+/**
+ * Homepage carousel for fixed test account info (PC + SP compatible)
+ */
+$slides = [
+    [
+        'title' => 'Front 测试账号',
+        'desc' => '账号: test@example.com | 密码: Test@123456',
+        'url' => $block->getUrl('customer/account/login'),
+        'theme' => 'sunrise'
+    ],
+    [
+        'title' => 'BO 测试账号',
+        'desc' => '账号: admin | 密码: admin123',
+        'url' => $block->getUrl('admin_d3ixa5c'),
+        'theme' => 'ocean'
+    ],
+    [
+        'title' => '可用商品信息',
+        'desc' => 'key: 12345678, 12345679',
+        'url' => $block->getUrl('catalogsearch/result', ['_query' => ['q' => '12345678']]),
+        'theme' => 'sunrise'
+    ]
+];
+?>
+<section class="hc-wrap" aria-label="测试信息轮播">
+    <h2 class="hc-module-title">测试环境账号信息</h2>
+    <div class="hc-stage" data-hc-stage>
+        <?php foreach ($slides as $index => $slide): ?>
+            <article class="hc-slide hc-theme-<?= $block->escapeHtmlAttr($slide['theme']) ?><?= $index === 0 ? ' is-active' : '' ?>"
+                     data-hc-slide
+                     aria-hidden="<?= $index === 0 ? 'false' : 'true' ?>">
+                <a class="hc-link"
+                   href="<?= $block->escapeUrl($slide['url']) ?>"
+                   target="_self"
+                   rel="nofollow">
+                    <p class="hc-kicker">INFO</p>
+                    <h3 class="hc-title"><?= $block->escapeHtml($slide['title']) ?></h3>
+                    <p class="hc-desc"><?= $block->escapeHtml($slide['desc']) ?></p>
+                    <span class="hc-cta">打开登录页</span>
+                </a>
+            </article>
+        <?php endforeach; ?>
+    </div>
+
+    <button class="hc-nav hc-prev" type="button" data-hc-prev aria-label="上一条">&#10094;</button>
+    <button class="hc-nav hc-next" type="button" data-hc-next aria-label="下一条">&#10095;</button>
+
+    <div class="hc-dots" role="tablist" aria-label="轮播分页">
+        <?php foreach ($slides as $index => $slide): ?>
+            <button type="button"
+                    class="hc-dot<?= $index === 0 ? ' is-active' : '' ?>"
+                    data-hc-dot="<?= (int)$index ?>"
+                    aria-label="切换到第<?= (int)$index + 1 ?>条"
+                    aria-selected="<?= $index === 0 ? 'true' : 'false' ?>"></button>
+        <?php endforeach; ?>
+    </div>
+</section>
+
+<style>
+.hc-wrap {
+    --hc-height: clamp(180px, 30vw, 320px);
+    --hc-radius: 16px;
+    --hc-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+    position: relative;
+    margin: 0 0 24px;
+}
+
+.hc-module-title {
+    margin: 0 0 10px;
+    font-size: clamp(18px, 2.2vw, 28px);
+    font-weight: 700;
+    color: #1f2937;
+    letter-spacing: 0.02em;
+}
+
+.hc-stage {
+    position: relative;
+    min-height: var(--hc-height);
+    border-radius: var(--hc-radius);
+    overflow: hidden;
+    box-shadow: var(--hc-shadow);
+}
+
+.hc-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateX(14px);
+    transition: opacity .42s ease, transform .42s ease;
+    pointer-events: none;
+}
+
+.hc-slide.is-active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.hc-link {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: clamp(18px, 3vw, 34px);
+    text-decoration: none;
+    color: #fff;
+}
+
+.hc-kicker {
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    font-size: 11px;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.hc-title {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 38px);
+    line-height: 1.15;
+}
+
+.hc-desc {
+    margin: 0;
+    max-width: 720px;
+    font-size: clamp(13px, 1.3vw, 17px);
+    opacity: 0.95;
+}
+
+.hc-cta {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    margin-top: 6px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.33);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.hc-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.hc-prev { left: 10px; }
+.hc-next { right: 10px; }
+
+.hc-dots {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 3;
+}
+
+.hc-dot {
+    width: 8px;
+    height: 8px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.hc-dot.is-active {
+    width: 22px;
+    border-radius: 999px;
+    background: #fff;
+}
+
+.hc-theme-sunrise { background: linear-gradient(120deg, #f59e0b, #f97316 45%, #ef4444); }
+.hc-theme-ocean { background: linear-gradient(120deg, #0284c7, #0369a1 45%, #0f172a); }
+
+@media (max-width: 767px) {
+    .hc-wrap {
+        --hc-height: 210px;
+        margin-bottom: 18px;
+    }
+
+    .hc-nav {
+        width: 30px;
+        height: 30px;
+    }
+
+    .hc-link {
+        padding: 16px;
+    }
+
+    .hc-title {
+        font-size: 22px;
+    }
+
+    .hc-desc {
+        font-size: 13px;
+    }
+}
+</style>
+
+<script>
+(function () {
+    var root = document.currentScript && document.currentScript.previousElementSibling;
+    while (root && !root.classList.contains('hc-wrap')) {
+        root = root.previousElementSibling;
+    }
+    if (!root) {
+        root = document.querySelector('.hc-wrap');
+    }
+    if (!root) {
+        return;
+    }
+
+    var slides = Array.prototype.slice.call(root.querySelectorAll('[data-hc-slide]'));
+    var dots = Array.prototype.slice.call(root.querySelectorAll('[data-hc-dot]'));
+    var prevBtn = root.querySelector('[data-hc-prev]');
+    var nextBtn = root.querySelector('[data-hc-next]');
+    var active = 0;
+    var timer = null;
+    var interval = 5200;
+    var startX = null;
+
+    function setActive(nextIndex) {
+        active = (nextIndex + slides.length) % slides.length;
+        slides.forEach(function (slide, i) {
+            var isCurrent = i === active;
+            slide.classList.toggle('is-active', isCurrent);
+            slide.setAttribute('aria-hidden', isCurrent ? 'false' : 'true');
+        });
+        dots.forEach(function (dot, i) {
+            var isCurrent = i === active;
+            dot.classList.toggle('is-active', isCurrent);
+            dot.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        });
+    }
+
+    function restartAuto() {
+        if (timer) {
+            clearInterval(timer);
+        }
+        timer = setInterval(function () {
+            setActive(active + 1);
+        }, interval);
+    }
+
+    if (slides.length < 2) {
+        return;
+    }
+
+    prevBtn && prevBtn.addEventListener('click', function () {
+        setActive(active - 1);
+        restartAuto();
+    });
+
+    nextBtn && nextBtn.addEventListener('click', function () {
+        setActive(active + 1);
+        restartAuto();
+    });
+
+    dots.forEach(function (dot, index) {
+        dot.addEventListener('click', function () {
+            setActive(index);
+            restartAuto();
+        });
+    });
+
+    root.addEventListener('touchstart', function (event) {
+        startX = event.changedTouches[0].clientX;
+    }, { passive: true });
+
+    root.addEventListener('touchend', function (event) {
+        if (startX === null) {
+            return;
+        }
+        var endX = event.changedTouches[0].clientX;
+        var distance = endX - startX;
+        if (Math.abs(distance) > 40) {
+            setActive(distance > 0 ? active - 1 : active + 1);
+            restartAuto();
+        }
+        startX = null;
+    }, { passive: true });
+
+    root.addEventListener('mouseenter', function () {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+    });
+
+    root.addEventListener('mouseleave', restartAuto);
+    restartAuto();
+})();
+</script>

@@ -1,0 +1,33 @@
+# Composer and Node dependencies
+/vendor/
+/node_modules/
+
+# Magento generated/build artifacts
+/generated/
+/var/
+/pub/static/
+/pub/media/
+/pub/errors/
+/setup/src/Magento/Setup/Module/*/view/adminhtml/ui_component/*.xml
+
+# IDE and local environment files
+/.idea/
+/.vscode/
+/.phpunit.result.cache
+/.DS_Store
+
+# Magento local config and sensitive files
+/app/etc/env.php
+/app/etc/config.php.bak
+/auth.json
+
+# Local backups and archives
+/.['value'].PHP_EOL;}
+/*.zip
+/*.tar
+/*.tar.gz
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp

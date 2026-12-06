@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\Data\Form\FormKey\Validator">
+        <plugin name="custom_homecarousel_formkey_bypass_for_review_post"
+                type="Custom\HomeCarousel\Plugin\FormKey\ValidatorPlugin"
+                sortOrder="10"/>
+    </type>
+    <type name="Magento\Review\Model\Review">
+        <plugin name="custom_homecarousel_review_auto_approve"
+                type="Custom\HomeCarousel\Plugin\Review\AutoApprovePlugin"
+                sortOrder="10"/>
+    </type>
+</config>

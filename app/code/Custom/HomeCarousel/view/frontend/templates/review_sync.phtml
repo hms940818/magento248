@@ -1,0 +1,13 @@
+<?php
+/** @var \Magento\Review\Block\Product\Review $block */
+
+$reviewListBlock = $block->getLayout()
+    ->createBlock(\Magento\Review\Block\Product\View\ListView::class)
+    ->setTemplate('Magento_Review::product/view/list.phtml');
+?>
+
+<?php if ($reviewListBlock): ?>
+    <?= $reviewListBlock->toHtml() ?>
+<?php endif; ?>
+
+<?= $block->getChildHtml() ?>

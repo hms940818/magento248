@@ -1,0 +1,136 @@
+<?php
+/** @var \Custom\HomeCarousel\Block\RecommendedProducts $block */
+$products = $block->getRecommendedProducts();
+?>
+
+<section class="hc-recommend" aria-label="推荐商品">
+    <h2 class="hc-recommend-title">推荐商品</h2>
+
+    <?php if (!$products): ?>
+        <p class="hc-recommend-empty">暂无可展示商品。</p>
+    <?php else: ?>
+        <div class="hc-scroll" role="region" aria-label="推荐商品横向滚动区域">
+            <?php foreach ($products as $product): ?>
+                <article class="hc-card">
+                    <a class="hc-card-link" href="<?= $block->escapeUrl($product->getProductUrl()) ?>">
+                        <img class="hc-card-image"
+                             src="<?= $block->escapeUrl($block->getProductImageUrl($product)) ?>"
+                             alt="<?= $block->escapeHtmlAttr((string)$product->getName()) ?>"
+                             loading="lazy" />
+                        <div class="hc-card-body">
+                            <h3 class="hc-card-name"><?= $block->escapeHtml((string)$product->getName()) ?></h3>
+                            <p class="hc-card-sku">key: <?= $block->escapeHtml((string)$product->getSku()) ?></p>
+                            <p class="hc-card-price"><?= /* @noEscape */ $block->getFormattedPrice($product) ?></p>
+                        </div>
+                    </a>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+</section>
+
+<style>
+.hc-recommend {
+    margin: 0 0 28px;
+}
+
+.hc-recommend-title {
+    margin: 0 0 14px;
+    font-size: clamp(20px, 2.2vw, 30px);
+    line-height: 1.2;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.hc-recommend-empty {
+    margin: 0;
+    color: #475569;
+    font-size: 14px;
+}
+
+.hc-scroll {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+}
+
+.hc-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.hc-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+}
+
+.hc-card {
+    flex: 0 0 min(240px, 72vw);
+    scroll-snap-align: start;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.hc-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 26px rgba(2, 6, 23, 0.1);
+}
+
+.hc-card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.hc-card-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: #f8fafc;
+}
+
+.hc-card-body {
+    padding: 10px 12px 12px;
+}
+
+.hc-card-name {
+    margin: 0 0 6px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: #0f172a;
+}
+
+.hc-card-sku {
+    margin: 0 0 6px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.hc-card-price {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.1;
+    color: #111827;
+    font-weight: 700;
+}
+
+@media (max-width: 1024px) {
+    .hc-card {
+        flex-basis: min(220px, 78vw);
+    }
+}
+
+@media (max-width: 640px) {
+    .hc-scroll {
+        gap: 10px;
+    }
+
+    .hc-card {
+        flex-basis: min(200px, 82vw);
+    }
+}
+</style>

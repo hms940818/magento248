@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="custom.home.carousel"
+                   template="Custom_HomeCarousel::carousel.phtml"
+                   before="-"/>
+            <block class="Custom\HomeCarousel\Block\RecommendedProducts"
+                   name="custom.home.recommended"
+                   template="Custom_HomeCarousel::recommended_products.phtml"
+                   after="custom.home.carousel">
+                <arguments>
+                    <argument name="limit" xsi:type="number">10</argument>
+                    <argument name="preferred_skus" xsi:type="array">
+                        <item name="sku1" xsi:type="string">12345678</item>
+                        <item name="sku2" xsi:type="string">12345679</item>
+                    </argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>
