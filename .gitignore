@@ -23,6 +23,7 @@
 
 # Local backups and archives
 /.['value'].PHP_EOL;}
+*:Zone.Identifier
 /*.zip
 /*.tar
 /*.tar.gz
