@@ -1,0 +1,143 @@
+<?php
+/** @var \Custom\HomeCarousel\Block\OrderHistory $block */
+if (!$block->isCustomerLoggedIn()) {
+    return;
+}
+
+$historyItems = $block->getOrderHistoryItems();
+if (!$historyItems) {
+    return;
+}
+?>
+
+<section class="hc-history" aria-label="订单履历">
+    <h2 class="hc-history-title">订单履历</h2>
+    <div class="hc-history-scroll" role="region" aria-label="订单履历横向滚动区域">
+        <?php foreach ($historyItems as $historyItem): ?>
+            <?php $product = $historyItem['product']; ?>
+            <article class="hc-history-card">
+                <a class="hc-history-link" href="<?= $block->escapeUrl($product->getProductUrl()) ?>">
+                    <img class="hc-history-image"
+                         src="<?= $block->escapeUrl($block->getProductImageUrl($product)) ?>"
+                         alt="<?= $block->escapeHtmlAttr((string)$product->getName()) ?>"
+                         loading="lazy" />
+                    <div class="hc-history-body">
+                        <h3 class="hc-history-name"><?= $block->escapeHtml((string)$product->getName()) ?></h3>
+                        <p class="hc-history-sku">SKU: <?= $block->escapeHtml((string)$product->getSku()) ?></p>
+                        <p class="hc-history-price"><?= /* @noEscape */ $block->getFormattedPrice($product) ?></p>
+                        <p class="hc-history-meta">
+                            订单号 <?= $block->escapeHtml((string)$historyItem['order_increment']) ?>
+                            · <?= $block->escapeHtml($block->formatOrderedDate((string)$historyItem['ordered_at'])) ?>
+                        </p>
+                    </div>
+                </a>
+            </article>
+        <?php endforeach; ?>
+    </div>
+</section>
+
+<style>
+.hc-history {
+    margin: 0 0 32px;
+}
+
+.hc-history-title {
+    margin: 0 0 14px;
+    font-size: clamp(20px, 2.2vw, 30px);
+    line-height: 1.2;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.hc-history-scroll {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+}
+
+.hc-history-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.hc-history-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 999px;
+}
+
+.hc-history-card {
+    flex: 0 0 min(240px, 72vw);
+    scroll-snap-align: start;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.hc-history-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 26px rgba(2, 6, 23, 0.1);
+}
+
+.hc-history-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.hc-history-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: #f8fafc;
+}
+
+.hc-history-body {
+    padding: 10px 12px 12px;
+}
+
+.hc-history-name {
+    margin: 0 0 6px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: #0f172a;
+}
+
+.hc-history-sku {
+    margin: 0 0 6px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.hc-history-price {
+    margin: 0 0 6px;
+    font-size: 20px;
+    line-height: 1.1;
+    color: #111827;
+    font-weight: 700;
+}
+
+.hc-history-meta {
+    margin: 0;
+    font-size: 12px;
+    color: #475569;
+}
+
+@media (max-width: 1024px) {
+    .hc-history-card {
+        flex-basis: min(220px, 78vw);
+    }
+}
+
+@media (max-width: 640px) {
+    .hc-history-scroll {
+        gap: 10px;
+    }
+
+    .hc-history-card {
+        flex-basis: min(200px, 82vw);
+    }
+}
+</style>

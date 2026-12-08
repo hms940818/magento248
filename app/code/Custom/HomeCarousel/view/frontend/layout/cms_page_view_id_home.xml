@@ -19,6 +19,15 @@
                     </argument>
                 </arguments>
             </block>
+            <block class="Custom\HomeCarousel\Block\OrderHistory"
+                   name="custom.home.order.history"
+                   template="Custom_HomeCarousel::order_history.phtml"
+                   after="custom.home.recommended"
+                   cacheable="false">
+                <arguments>
+                    <argument name="limit" xsi:type="number">20</argument>
+                </arguments>
+            </block>
         </referenceContainer>
     </body>
 </page>
