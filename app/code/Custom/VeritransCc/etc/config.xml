@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <payment>
+            <veritrans_cc>
+                <active>0</active>
+                <model>Custom\VeritransCc\Model\Payment\VeritransCc</model>
+                <title>Veritrans Credit Card</title>
+                <order_status>pending_payment</order_status>
+                <payment_action>authorize</payment_action>
+                <cctypes>VI,MC,AE,JCB</cctypes>
+                <useccv>1</useccv>
+                <allowspecific>0</allowspecific>
+                <sort_order>320</sort_order>
+                <test_mode>1</test_mode>
+                <merchant_id>SB-MID-TEST</merchant_id>
+                <api_url>https://api.sandbox.veritrans.co.id</api_url>
+            </veritrans_cc>
+        </payment>
+    </default>
+</config>

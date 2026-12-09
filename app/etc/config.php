@@ -7,8 +7,8 @@ return [
         'Magento_Csp' => 1,
         'Magento_Amqp' => 1,
         'Magento_Config' => 1,
-        'Magento_ApplicationPerformanceMonitor' => 1,
-        'Magento_ApplicationPerformanceMonitorNewRelic' => 1,
+        'Magento_ApplicationPerformanceMonitor' => 0,
+        'Magento_ApplicationPerformanceMonitorNewRelic' => 0,
         'Magento_AsyncConfig' => 1,
         'Magento_Directory' => 1,
         'Magento_Theme' => 1,
@@ -223,6 +223,7 @@ return [
         'Magento_WishlistGraphQl' => 1,
         'Custom_ForceMailSuccess' => 1,
         'Custom_HomeCarousel' => 1,
-        'Custom_SidebarFix' => 1
+        'Custom_SidebarFix' => 1,
+        'Custom_VeritransCc' => 1
     ]
 ];
