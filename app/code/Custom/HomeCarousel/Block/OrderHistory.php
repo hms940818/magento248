@@ -80,13 +80,12 @@ class OrderHistory extends Template
         $orders->setPageSize(50);
         $orders->setCurPage(1);
 
-        $seenProductIds = [];
         $items = [];
 
         foreach ($orders as $order) {
             foreach ($order->getAllVisibleItems() as $orderItem) {
                 $productId = (int)$orderItem->getProductId();
-                if ($productId <= 0 || isset($seenProductIds[$productId])) {
+                if ($productId <= 0) {
                     continue;
                 }
 
@@ -96,7 +95,6 @@ class OrderHistory extends Template
                     continue;
                 }
 
-                $seenProductIds[$productId] = true;
                 $items[] = [
                     'product' => $product,
                     'ordered_at' => (string)$order->getCreatedAt(),
