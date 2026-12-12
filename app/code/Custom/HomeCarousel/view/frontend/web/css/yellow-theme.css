@@ -134,6 +134,95 @@ a:hover,
     display: inline;
 }
 
+.minicart-wrapper .block-minicart .hc-free-shipping {
+    margin: 10px 12px 0;
+    padding: 10px 12px;
+    border: 1px solid #f2d57c;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #fffdf3 0%, #fff8df 100%);
+}
+
+.minicart-wrapper .block-minicart .hc-free-shipping-title {
+    color: #3b2b00;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.minicart-wrapper .block-minicart .hc-free-shipping-track {
+    height: 8px;
+    background: #f5e7b5;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.minicart-wrapper .block-minicart .hc-free-shipping-bar {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #ffd447 0%, #f5b400 100%);
+    transition: width 0.3s ease;
+}
+
+.minicart-wrapper .block-minicart .hc-free-shipping-text {
+    margin-top: 8px;
+    color: #6b5600;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.minicart-wrapper .block-minicart .hc-cart-booster {
+    margin-top: 10px;
+    border-top: 1px dashed #e6ca73;
+    padding-top: 10px;
+}
+
+.minicart-wrapper .block-minicart .hc-cart-booster-title {
+    color: #3b2b00;
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.minicart-wrapper .block-minicart .hc-cart-booster-list {
+    display: grid;
+    gap: 8px;
+}
+
+.minicart-wrapper .block-minicart .hc-cart-booster-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border: 1px solid #f0d27a;
+    border-radius: 6px;
+    background: #fffef7;
+    text-decoration: none;
+}
+
+.minicart-wrapper .block-minicart .hc-cart-booster-item:hover {
+    border-color: #e3b529;
+    background: #fff9e8;
+}
+
+.minicart-wrapper .block-minicart .hc-cart-booster-name {
+    color: #5b3f00;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.minicart-wrapper .block-minicart .hc-cart-booster-meta {
+    color: #a45a00;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.minicart-wrapper .block-minicart .hc-cart-booster-empty,
+.minicart-wrapper .block-minicart .hc-cart-booster-success {
+    font-size: 12px;
+    color: #6b5600;
+    line-height: 1.5;
+}
+
 .field .control input,
 .field .control textarea,
 .field .control select,

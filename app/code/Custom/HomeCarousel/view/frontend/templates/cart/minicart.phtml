@@ -6,6 +6,18 @@
  * @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer
  */
 $serverCount = (int)($block->getQuote()->getItemsQty() ?: 0);
+$quote = $block->getQuote();
+$subtotal = (float)($quote->getSubtotalWithDiscount() ?: $quote->getSubtotal() ?: 0);
+$scopeConfig = \Magento\Framework\App\ObjectManager::getInstance()
+    ->get(\Magento\Framework\App\Config\ScopeConfigInterface::class);
+$freeShippingThreshold = (float)$scopeConfig->getValue(
+    'carriers/freeshipping/free_shipping_subtotal',
+    \Magento\Store\Model\ScopeInterface::SCOPE_STORE
+);
+if ($freeShippingThreshold <= 0) {
+    $freeShippingThreshold = 199;
+}
+$showFreeShippingProgress = true;
 ?>
 
 <div data-block="minicart" class="minicart-wrapper">
@@ -45,6 +57,21 @@ $serverCount = (int)($block->getQuote()->getItemsQty() ?: 0);
                 "triggerClass":"active",
                 "parentClass":"active",
                 "buttons":[]}}'>
+            <?php if ($showFreeShippingProgress): ?>
+                <div class="hc-free-shipping"
+                     data-threshold="<?= $block->escapeHtmlAttr((string)$freeShippingThreshold) ?>"
+                     data-subtotal="<?= $block->escapeHtmlAttr((string)$subtotal) ?>">
+                    <div class="hc-free-shipping-title">免运费进度</div>
+                    <div class="hc-free-shipping-track" aria-hidden="true">
+                        <div class="hc-free-shipping-bar" style="width:0;"></div>
+                    </div>
+                    <div class="hc-free-shipping-text"></div>
+                    <div class="hc-cart-booster">
+                        <div class="hc-cart-booster-title">凑单推荐</div>
+                        <div class="hc-cart-booster-list"></div>
+                    </div>
+                </div>
+            <?php endif; ?>
             <div id="minicart-content-wrapper" data-bind="scope: 'minicart_content'">
                 <!-- ko template: getTemplate() --><!-- /ko -->
             </div>
@@ -63,6 +90,145 @@ script;
     <?php endif ?>
     <?= /* @noEscape */ $secureRenderer->renderTag('script', [], 'window.checkout = ' .
      /* @noEscape */ $block->getSerializedConfig(), false); ?>
+    <?php if ($showFreeShippingProgress): ?>
+        <?php $freeShippingScript = <<<script
+            require([
+                'jquery',
+                'Magento_Customer/js/customer-data',
+                'Magento_Catalog/js/price-utils'
+            ], function ($, customerData, priceUtils) {
+                var cart = customerData.get('cart');
+                var widget = $('.hc-free-shipping');
+                var format = window.checkoutConfig && window.checkoutConfig.priceFormat ?
+                    window.checkoutConfig.priceFormat :
+                    {
+                        pattern: '$%s',
+                        precision: 2,
+                        requiredPrecision: 2,
+                        decimalSymbol: '.',
+                        groupSymbol: ',',
+                        groupLength: 3,
+                        integerRequired: false
+                    };
+
+                function toNumber(value) {
+                    var parsed = parseFloat(value);
+                    return isNaN(parsed) ? 0 : parsed;
+                }
+
+                function formatMoney(value) {
+                    return priceUtils.formatPrice(value, format);
+                }
+
+                function getSubtotal(data) {
+                    if (data && typeof data.subtotalAmount !== 'undefined') {
+                        return toNumber(data.subtotalAmount);
+                    }
+                    return toNumber(widget.data('subtotal'));
+                }
+
+                function getItems(data) {
+                    if (data && data.items && Array.isArray(data.items)) {
+                        return data.items;
+                    }
+                    return [];
+                }
+
+                function escapeHtml(text) {
+                    return String(text || '')
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/\"/g, '&quot;')
+                        .replace(/'/g, '&#039;');
+                }
+
+                function resolveItemPrice(item) {
+                    if (typeof item.product_price_value !== 'undefined') {
+                        return toNumber(item.product_price_value);
+                    }
+                    if (typeof item.product_price_amount !== 'undefined') {
+                        return toNumber(item.product_price_amount);
+                    }
+                    return 0;
+                }
+
+                function renderBooster(data, remain) {
+                    var list = widget.find('.hc-cart-booster-list');
+                    var items = getItems(data)
+                        .map(function (item) {
+                            return {
+                                name: item.product_name || '',
+                                url: item.product_url || '#',
+                                price: resolveItemPrice(item)
+                            };
+                        })
+                        .filter(function (item) {
+                            return item.price > 0;
+                        });
+                    var candidates;
+                    var html = '';
+
+                    if (!list.length) {
+                        return;
+                    }
+
+                    if (remain <= 0) {
+                        list.html('<div class="hc-cart-booster-success">已达免运费门槛，可继续挑选心仪商品。</div>');
+                        return;
+                    }
+
+                    if (!items.length) {
+                        list.html('<div class="hc-cart-booster-empty">添加商品后将显示凑单推荐。</div>');
+                        return;
+                    }
+
+                    candidates = items.slice().sort(function (a, b) {
+                        var aDiff = Math.abs(remain - a.price);
+                        var bDiff = Math.abs(remain - b.price);
+
+                        if (aDiff === bDiff) {
+                            return a.price - b.price;
+                        }
+
+                        return aDiff - bDiff;
+                    }).slice(0, 2);
+
+                    candidates.forEach(function (item) {
+                        html += '<a class="hc-cart-booster-item" href="' + escapeHtml(item.url) + '">' +
+                            '<span class="hc-cart-booster-name">' + escapeHtml(item.name) + '</span>' +
+                            '<span class="hc-cart-booster-meta">再加 1 件约 ' + escapeHtml(formatMoney(item.price)) + '</span>' +
+                            '</a>';
+                    });
+
+                    list.html(html);
+                }
+
+                function render(data) {
+                    if (!widget.length) {
+                        return;
+                    }
+
+                    var threshold = toNumber(widget.data('threshold'));
+                    var subtotal = getSubtotal(data);
+                    var remain = Math.max(threshold - subtotal, 0);
+                    var progress = threshold > 0 ? Math.min((subtotal / threshold) * 100, 100) : 0;
+                    var text = remain > 0 ?
+                        '再购 ' + formatMoney(remain) + ' 即可享受免运费' :
+                        '恭喜，当前订单已满足免运费';
+
+                    widget.find('.hc-free-shipping-bar').css('width', progress.toFixed(2) + '%');
+                    widget.find('.hc-free-shipping-text').text(text);
+                    renderBooster(data, remain);
+                }
+
+                render(cart());
+                cart.subscribe(render);
+            });
+script;
+        ?>
+        <?= /* @noEscape */ $secureRenderer->renderTag('script', [], $freeShippingScript, false); ?>
+    <?php endif; ?>
     <script type="text/x-magento-init">
     {
         "[data-block='minicart']": {
