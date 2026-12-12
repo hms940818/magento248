@@ -19,9 +19,11 @@ $serverCount = (int)($block->getQuote()->getItemsQty() ?: 0);
                 <!-- ko if: getCartParam('summary_count') -->
                 <!-- ko text: getCartParam('summary_count').toLocaleString(window.LOCALE) --><!-- /ko -->
                 <!-- /ko -->
-                <?php if ($serverCount > 0): ?>
-                    <span class="hc-counter-fallback"><?= $block->escapeHtml((string)$serverCount) ?></span>
-                <?php endif; ?>
+                <!-- ko ifnot: getCartParam('summary_count') -->
+                    <?php if ($serverCount > 0): ?>
+                        <span class="hc-counter-fallback"><?= $block->escapeHtml((string)$serverCount) ?></span>
+                    <?php endif; ?>
+                <!-- /ko -->
             </span>
             <span class="counter-label">
             <!-- ko if: getCartParam('summary_count') -->

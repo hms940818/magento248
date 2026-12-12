@@ -8,3 +8,6 @@
 "Shipping Method","配送方式"
 "Items in Cart","购物车商品"
 "Item in Cart","购物车商品"
+"Check / Money order","支票 / 汇票"
+"Veritrans Credit Card (Sandbox)","Veritrans 信用卡（沙盒）"
+"Sandbox mode: after placing the order you will be redirected to the Veritrans payment step.","当前为沙盒模式：提交订单后将跳转到 Veritrans 支付页完成模拟支付。"

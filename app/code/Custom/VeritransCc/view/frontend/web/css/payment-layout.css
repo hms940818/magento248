@@ -1,0 +1,148 @@
+.checkout-index-index .payment-method {
+    border: 1px solid #f2d57c;
+    border-radius: 10px;
+    background: #fffef9;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.checkout-index-index .payment-method .payment-method-title {
+    margin: 0;
+    padding: 12px 14px;
+    border-bottom: 1px solid #f6e2a1;
+    background: #fffdf2;
+}
+
+.checkout-index-index .payment-method .payment-method-title .label {
+    color: #3b2b00;
+    font-weight: 600;
+}
+
+.checkout-index-index .payment-method .payment-method-title .radio {
+    accent-color: #e19a00;
+}
+
+.checkout-index-index .payment-method._active .payment-method-title {
+    background: #fff6cf;
+    border: 1px solid #f2d57c;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.checkout-index-index .payment-method-content {
+    border: 0;
+    background: #fffef9;
+    padding: 18px;
+    margin-top: 0;
+}
+
+.checkout-index-index .payment-method .fieldset.ccard {
+    border: 1px solid #f6e2a1;
+    border-radius: 8px;
+    background: #fffdf2;
+    padding: 14px;
+    margin-bottom: 16px;
+}
+
+.checkout-index-index .payment-method .field .label {
+    color: #3b2b00;
+    font-weight: 600;
+}
+
+.checkout-index-index .payment-method .field-error,
+.checkout-index-index .payment-method .mage-error {
+    color: #8a1f11;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.checkout-index-index .payment-method ._error .control .input-text,
+.checkout-index-index .payment-method ._error .control .select,
+.checkout-index-index .payment-method input.mage-error,
+.checkout-index-index .payment-method select.mage-error {
+    border-color: #e06f5c;
+    background: #fff5f3;
+}
+
+.checkout-index-index .payment-method .message-error {
+    border: 1px solid #efb4ab;
+    background: #fff2ef;
+    color: #7a1b10;
+    border-radius: 8px;
+    margin: 0 0 12px;
+    padding: 10px 12px;
+}
+
+.checkout-index-index .veritrans-expiry-grid {
+    display: flex;
+    gap: 8px;
+}
+
+.checkout-index-index .veritrans-expiry-grid .select {
+    width: 100%;
+}
+
+.checkout-index-index .veritrans-cc-note {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border-left: 4px solid #f0bf2b;
+    border-radius: 0 6px 6px 0;
+    background: #fff9dd;
+    color: #6b5600;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.veritranscc-payment-redirect .veritrans-redirect-wrap {
+    max-width: 760px;
+    margin: 40px auto;
+    padding: 24px;
+    border: 1px solid #f2d57c;
+    border-radius: 10px;
+    background: #fffef9;
+    box-shadow: 0 10px 30px rgba(205, 137, 0, 0.12);
+}
+
+.veritranscc-payment-redirect .veritrans-redirect-title {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: #3b2b00;
+}
+
+.veritranscc-payment-redirect .veritrans-redirect-wrap p {
+    color: #5e4a00;
+}
+
+.veritranscc-payment-redirect .veritrans-redirect-cta {
+    display: inline-block;
+    background: linear-gradient(180deg, #f5b400 0%, #e19a00 100%);
+    border: 1px solid #d88d00;
+    color: #2f2100;
+    padding: 10px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(205, 137, 0, 0.25);
+    font-weight: 600;
+}
+
+.veritranscc-payment-redirect .veritrans-redirect-cta:hover,
+.veritranscc-payment-redirect .veritrans-redirect-cta:focus {
+    filter: brightness(1.03);
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .checkout-index-index .payment-method-content {
+        padding: 14px;
+    }
+
+    .checkout-index-index .veritrans-expiry-grid {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .veritranscc-payment-redirect .veritrans-redirect-wrap {
+        margin: 20px 12px;
+        padding: 16px;
+    }
+}

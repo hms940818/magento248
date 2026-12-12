@@ -3,13 +3,13 @@
 $orderIncrementId = $block->escapeHtml($block->getLastRealOrderId());
 $payUrl = $block->escapeUrl($block->getPayUrl());
 ?>
-<div class="veritrans-redirect-wrap" style="max-width:760px;margin:40px auto;padding:24px;border:1px solid #ddd;border-radius:8px;">
-    <h2 style="margin-top:0;">Veritrans Sandbox Payment</h2>
-    <p>Order <strong>#<?= $orderIncrementId ?></strong> has been created and is waiting for payment.</p>
-    <p>Click the button below to simulate sandbox payment completion and continue to the success page.</p>
+<div class="veritrans-redirect-wrap">
+    <h2 class="veritrans-redirect-title">Veritrans 沙盒支付</h2>
+    <p>订单 <strong>#<?= $orderIncrementId ?></strong> 已创建，等待支付。</p>
+    <p>点击下方按钮进行沙盒模拟支付，完成后将进入下单成功页。</p>
     <p>
-        <a href="<?= $payUrl ?>" style="display:inline-block;background:#1f6fb2;color:#fff;padding:10px 16px;border-radius:4px;text-decoration:none;">
-            Pay Now (Sandbox Mock)
+        <a href="<?= $payUrl ?>" class="veritrans-redirect-cta">
+            立即支付（沙盒模拟）
         </a>
     </p>
 </div>

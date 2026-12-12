@@ -16,10 +16,10 @@
 
         <fieldset class="fieldset payment items ccard" data-bind="visible: getCode() == isChecked()">
             <div class="field type required">
-                <label class="label" data-bind="attr: {'for': getCode() + '_cc_type'}"><span data-bind="i18n: 'Credit Card Type'"></span></label>
+                <label class="label" data-bind="attr: {'for': getCode() + '_cc_type'}"><span>信用卡类型</span></label>
                 <div class="control">
-                    <select class="select" data-bind="attr: {'id': getCode() + '_cc_type'}, value: creditCardType">
-                        <option value="" data-bind="i18n: 'Please Select'"></option>
+                    <select class="select" data-bind="attr: {'id': getCode() + '_cc_type', 'name': 'payment[cc_type]'}, value: creditCardType">
+                        <option value="">请选择</option>
                         <!-- ko foreach: getCcTypes() -->
                         <option data-bind="value: value, text: label"></option>
                         <!-- /ko -->
@@ -28,23 +28,23 @@
             </div>
 
             <div class="field number required">
-                <label class="label" data-bind="attr: {'for': getCode() + '_cc_number'}"><span data-bind="i18n: 'Credit Card Number'"></span></label>
+                <label class="label" data-bind="attr: {'for': getCode() + '_cc_number'}"><span>信用卡号</span></label>
                 <div class="control">
-                    <input type="text" class="input-text" data-bind="attr: {'id': getCode() + '_cc_number'}, value: creditCardNumber" />
+                    <input type="text" class="input-text" maxlength="19" data-validate="{'required':true, 'validate-number':true, 'minlength':13, 'maxlength':19}" data-bind="attr: {'id': getCode() + '_cc_number', 'name': 'payment[cc_number]'}, value: creditCardNumber" />
                 </div>
             </div>
 
             <div class="field date required">
-                <label class="label" data-bind="i18n: 'Expiration Date'"></label>
-                <div class="control" style="display:flex;gap:8px;">
-                    <select class="select" data-bind="value: creditCardExpMonth">
-                        <option value="" data-bind="i18n: 'Month'"></option>
+                <label class="label">有效期</label>
+                <div class="control veritrans-expiry-grid">
+                    <select class="select" data-bind="attr: {'name': 'payment[cc_exp_month]'}, value: creditCardExpMonth">
+                        <option value="">月份</option>
                         <!-- ko foreach: ccMonths -->
                         <option data-bind="value: value, text: label"></option>
                         <!-- /ko -->
                     </select>
-                    <select class="select" data-bind="value: creditCardExpYear">
-                        <option value="" data-bind="i18n: 'Year'"></option>
+                    <select class="select" data-bind="attr: {'name': 'payment[cc_exp_year]'}, value: creditCardExpYear">
+                        <option value="">年份</option>
                         <!-- ko foreach: ccYears -->
                         <option data-bind="value: value, text: label"></option>
                         <!-- /ko -->
@@ -53,9 +53,9 @@
             </div>
 
             <div class="field cvv required">
-                <label class="label" data-bind="attr: {'for': getCode() + '_cc_cid'}"><span data-bind="i18n: 'Card Verification Number'"></span></label>
+                <label class="label" data-bind="attr: {'for': getCode() + '_cc_cid'}"><span>安全码 (CVV)</span></label>
                 <div class="control">
-                    <input type="password" class="input-text" data-bind="attr: {'id': getCode() + '_cc_cid'}, value: creditCardVerificationNumber" />
+                    <input type="password" class="input-text" maxlength="4" data-validate="{'required':true, 'validate-digits':true, 'minlength':3, 'maxlength':4}" data-bind="attr: {'id': getCode() + '_cc_cid', 'name': 'payment[cc_cid]'}, value: creditCardVerificationNumber" />
                 </div>
             </div>
         </fieldset>
@@ -66,7 +66,7 @@
             <!--/ko-->
         </div>
 
-        <p>Sandbox mode: after placing the order you will be redirected to the Veritrans payment step.</p>
+        <p class="veritrans-cc-note">当前为沙盒模式：提交订单后将跳转到 Veritrans 支付页完成模拟支付。</p>
 
         <div class="checkout-agreements-block">
             <!-- ko foreach: $parent.getRegion('before-place-order') -->
@@ -78,9 +78,9 @@
             <div class="primary">
                 <button class="action primary checkout"
                         type="submit"
-                        data-bind="click: placeOrder, attr: {title: $t('Place Order')}, css: {disabled: !isPlaceOrderActionAllowed()}, enable: (getCode() == isChecked())"
+                        data-bind="click: placeOrder, attr: {title: $t('提交订单')}, css: {disabled: !isPlaceOrderActionAllowed()}, enable: (getCode() == isChecked())"
                         disabled>
-                    <span data-bind="i18n: 'Place Order'"></span>
+                    <span>提交订单</span>
                 </button>
             </div>
         </div>

@@ -1,6 +1,9 @@
 <?xml version="1.0"?>
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <css src="Custom_VeritransCc::css/payment-layout.css"/>
+    </head>
     <body>
         <referenceBlock name="checkout.root">
             <arguments>
@@ -16,8 +19,7 @@
                                                     <item name="children" xsi:type="array">
                                                         <item name="renders" xsi:type="array">
                                                             <item name="children" xsi:type="array">
-                                                                <item name="veritrans_cc" xsi:type="array">
-                                                                    <item name="component" xsi:type="string">Custom_VeritransCc/js/view/payment/veritrans-cc</item>
+                                                                <item name="offline-payments" xsi:type="array">
                                                                     <item name="methods" xsi:type="array">
                                                                         <item name="veritrans_cc" xsi:type="array">
                                                                             <item name="isBillingAddressRequired" xsi:type="boolean">true</item>

@@ -18,6 +18,18 @@ class VeritransCc extends Cc
     protected $_canUseInternal = true;
 
     /**
+     * Keep method visible in checkout while sandbox flow is enabled.
+     */
+    public function isAvailable($quote = null)
+    {
+        if (!(bool)$this->getConfigData('active')) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
      * In sandbox mode we mark an authorization as successful for checkout flow verification.
      * Real authorization must be implemented against Veritrans API before production usage.
      */
